@@ -7,3 +7,6 @@
 - [x] Complete signed-in desktop/mobile review, test five-image upload and caption previews, and remove temporary test uploads.
 - [ ] Diagnose slow navigation and Live Chat with visitor metrics, database health and signed-in timings.
 - [ ] Reduce confirmed unnecessary loading work and verify navigation and real conversation reads.
+- [ ] Adapt compatible Zapfast history improvements without replacing the app or WhatsApp provider.
+- [ ] Add searchable, incremental conversation history, local text export and mobile thread navigation.
+- [ ] Verify real signed-in history reads, desktop/mobile layouts and history helper tests.

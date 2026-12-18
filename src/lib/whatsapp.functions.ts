@@ -3,6 +3,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { renderMessageVariation, selectMessageMedia } from "@/lib/message-variations";
 import { getLeadCategory, leadStatusPatch } from "@/lib/lead-category";
+import { HISTORY_PAGE_SIZE, historyPage, literalSearchPattern, type HistoryCursor } from "@/lib/chat-history";
 
 async function requireAdmin(ctx: { supabase: any; userId: string }): Promise<void> {
   const { data, error } = await ctx.supabase.rpc("has_role", {
@@ -832,30 +833,41 @@ export const listConversations = createServerFn({ method: "POST" })
 
 export const listLeadMessages = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: { leadId: string }) =>
-    z.object({ leadId: z.string().uuid() }).parse(d),
+  .inputValidator((d: { leadId: string; before?: HistoryCursor | null; search?: string; markRead?: boolean }) =>
+    z.object({
+      leadId: z.string().uuid(),
+      before: z.object({ createdAt: z.string().datetime({ offset: true }), id: z.string().uuid() }).nullable().optional(),
+      search: z.string().max(200).optional(),
+      markRead: z.boolean().optional(),
+    }).parse(d),
   )
   .handler(async ({ data, context }) => {
-    const { data: rows, error } = await context.supabase
+    let query = context.supabase
       .from("lead_messages")
       .select(
         "id, lead_id, sender_id, direction, content, message_type, media_url, created_at, provider_message_id, is_read",
       )
       .eq("lead_id", data.leadId)
-      .order("created_at", { ascending: true })
-      .limit(500);
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(HISTORY_PAGE_SIZE + 1);
+    if (data.before) {
+      query = query.or(`created_at.lt.${data.before.createdAt},and(created_at.eq.${data.before.createdAt},id.lt.${data.before.id})`);
+    }
+    if (data.search?.trim()) query = query.ilike("content", literalSearchPattern(data.search));
+    const { data: rows, error } = await query;
     if (error) throw new Error(error.message);
     // Avoid a second database round-trip for already-read/outbound-only threads.
-    if (rows?.some((row) => row.direction === "inbound" && !row.is_read)) {
+    if (data.markRead !== false && rows?.some((row) => row.direction === "inbound" && !row.is_read)) {
       const { error: readError } = await context.supabase
         .from("lead_messages")
         .update({ is_read: true })
-        .eq("lead_id", data.leadId)
+        .in("id", rows.filter((row) => row.direction === "inbound" && !row.is_read).map((row) => row.id))
         .eq("direction", "inbound")
         .eq("is_read", false);
       if (readError) throw new Error(readError.message);
     }
-    return rows ?? [];
+    return historyPage(rows ?? []);
   });
 
 export const sendManualReply = createServerFn({ method: "POST" })

@@ -16,3 +16,5 @@
 - Reuse query results briefly across navigation while retaining polling and mutation invalidation; clear protected cache on sign-out to prevent cross-account reuse.
 - Load the Excel parser only when importing or downloading a template so ordinary dashboard visits do not pay its loading cost.
 - Keep the Live Chat subscription stable across thread selection and skip read-status writes when the fetched thread has no unread inbound messages to avoid redundant network work.
+- Read Live Chat history in bounded newest-first cursor pages with timestamp/ID tie-breaking; merge chronologically in a browser-safe helper so old records stay reachable without loading the whole thread.
+- Adapt native-app reference features into the existing web stack rather than importing desktop runtimes or changing the WhatsApp provider; exported history downloads locally and never goes to another service.

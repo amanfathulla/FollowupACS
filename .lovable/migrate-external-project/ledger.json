@@ -1,0 +1,104 @@
+{
+  "source": "https://github.com/crmne/zapfast",
+  "mode": "compatible-feature-adaptation",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "Rust/egui desktop client",
+      "outcome": "Adapt compatible history features to the existing web app",
+      "status": "implemented",
+      "next_action": "Signed-in verification waits for permission to resume Lovable Cloud"
+    },
+    {
+      "capability": "schema",
+      "source": "Encrypted local SQLite archive",
+      "outcome": "Retain existing Lovable Cloud schema",
+      "status": "not_applicable",
+      "next_action": "No database replacement requested"
+    },
+    {
+      "capability": "records",
+      "source": "No user records in public repository",
+      "outcome": "Preserve existing system records",
+      "status": "retained",
+      "next_action": "Verify real conversation read"
+    },
+    {
+      "capability": "auth identities",
+      "source": "WhatsApp companion-device sessions",
+      "outcome": "Retain existing app authentication",
+      "status": "retained",
+      "next_action": "Do not import desktop session keys"
+    },
+    {
+      "capability": "authorization",
+      "source": "Local desktop privacy controls",
+      "outcome": "Keep authenticated Cloud reads under existing access boundaries",
+      "status": "retained",
+      "next_action": "Verify signed-in history reads"
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Local attachment archive",
+      "outcome": "Display existing stored media only",
+      "status": "implemented",
+      "next_action": "Real media verification waits for permission to resume Lovable Cloud"
+    },
+    {
+      "capability": "external providers",
+      "source": "whatsapp-rust direct protocol connection",
+      "outcome": "Retain ustazai.my integration",
+      "status": "retained",
+      "next_action": "No change to delivery provider"
+    },
+    {
+      "capability": "public endpoints",
+      "source": "Desktop application has no web endpoints",
+      "outcome": "Retain existing webhooks",
+      "status": "retained",
+      "next_action": "No endpoint cutover"
+    },
+    {
+      "capability": "callbacks",
+      "source": "Native QR pairing",
+      "outcome": "Outside requested history enhancement",
+      "status": "not_applicable",
+      "next_action": "Native Rust pairing cannot run inside this web app"
+    },
+    {
+      "capability": "webhooks",
+      "source": "Existing ustazai.my webhooks",
+      "outcome": "Preserve",
+      "status": "retained",
+      "next_action": "No changes"
+    },
+    {
+      "capability": "schedules",
+      "source": "Existing automation schedules",
+      "outcome": "Preserve",
+      "status": "retained",
+      "next_action": "No changes"
+    },
+    {
+      "capability": "secrets",
+      "source": "No new service credentials required",
+      "outcome": "Preserve existing secrets",
+      "status": "retained",
+      "next_action": "No secret import"
+    },
+    {
+      "capability": "cutover",
+      "source": "Feature adaptation, not whole-app migration",
+      "outcome": "No cutover",
+      "status": "not_applicable",
+      "next_action": "No app replacement"
+    },
+    {
+      "capability": "verification",
+      "source": "Web app history improvements",
+      "outcome": "20 helper/regression tests passed; build OK; signed-out desktop/mobile access check passed",
+      "status": "blocked",
+      "next_action": "User permission to resume paused Lovable Cloud, then signed-in search, older history and export checks"
+    }
+  ]
+}
